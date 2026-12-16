@@ -203,38 +203,7 @@ button:disabled {
 .lead-copy {
   font-size: clamp(1rem, 2.2vw, 1.08rem);
   color: var(--text-muted);
-  margin-bottom: 1.5rem;
-}
-
-.intro-highlights {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.75rem;
   margin-bottom: 1.75rem;
-}
-
-.highlight-item {
-  background-color: var(--surface-soft);
-  border: 1.5px solid var(--pink-border);
-  border-radius: var(--radius-block);
-  padding: 0.9rem 0.85rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.2rem;
-}
-
-.highlight-num {
-  font-family: "Fraunces", Georgia, serif;
-  font-size: 1.4rem;
-  font-weight: 700;
-  color: var(--text-rose);
-  line-height: 1.1;
-}
-
-.highlight-desc {
-  font-size: 0.875rem;
-  color: var(--text-ink);
-  font-weight: 500;
 }
 
 .action-row,
@@ -563,13 +532,6 @@ button:disabled {
   font-size: 0.875rem;
   font-weight: 500;
   color: var(--text-muted);
-}
-
-/* Tablet and narrow laptop adjustments */
-@media (max-width: 720px) {
-  .intro-highlights {
-    grid-template-columns: 1fr;
-  }
 }
 
 /* Mobile specific adjustments */

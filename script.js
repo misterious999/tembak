@@ -3,79 +3,79 @@
 
   const RIDDLES = [
     {
-      category: "Teka-Teki Sinyal Hati",
-      question: "Kenapa WiFi kalau ketemu kamu sinyalnya berasa langsung penuh?",
+      category: "Pemanasan Dulu",
+      question: "Cecak apa yang bisa bikin orang hampir mati?",
       options: [
         {
-          label: "Soalnya routernya lagi good mood aja",
-          reaction: "Hampir benar, tapi versi hatiku lebih lucu:"
+          label: "Cecak yang jatuh dari plafon pas lagi makan",
+          reaction: "Aduh bukan yang serem begitu maksudnya, Yaya:"
         },
         {
-          label: "Soalnya kamu nyambung ke hatiku tanpa password",
-          reaction: "Tepat sasaran! Seratus buat Yaya:"
+          label: "Cecak napas tiap lihat senyum kamu",
+          reaction: "Waduh ketebak deh gombalan klasiknya:"
         }
       ],
-      punchline: "Nggak perlu password buat nyambung ke kamu, Yaya. Lihat senyum kamu sekali aja koneksinya udah 5G di hati."
+      punchline: "Cecak napas pas lihat senyum manisnya Yaya. Receh banget ya? Sabar, masih ada lagi."
     },
     {
-      category: "Teka-Teki Fast Charging",
-      question: "Apa bedanya kamu sama charger HP?",
+      category: "Tebak-Tebakan Hewan",
+      question: "Kucing apa yang paling romantis sedunia?",
       options: [
         {
-          label: "Charger sering ketinggalan di stopkontak",
-          reaction: "Bener juga sih, tapi maksudku yang ini:"
+          label: "Kucing Persia yang dikasih pita pink",
+          reaction: "Gemes sih, tapi bukan kucing yang itu:"
         },
         {
-          label: "Charger ngisi baterai, kamu ngisi mood seharian",
-          reaction: "Nah, ketebak deh gombalannya:"
+          label: "Kucingta padamu",
+          reaction: "Ciee udah mulai senyum-senyum sendiri nih:"
         }
       ],
-      punchline: "Charger mentok ngisi sampai 100%, kalau kamu bikin semangat aku langsung 1000% dari pagi sampai malam."
+      punchline: "Kucingta padamu, Yaya. Boleh kok kalau mau bilang garing, asal bacanya sambil senyum."
     },
     {
-      category: "Teka-Teki Navigasi",
-      question: "Kenapa Google Maps nggak pernah bisa nemuin jalan keluar dari pikiranku soal kamu?",
+      category: "Tebak-Tebakan Langit",
+      question: "Awan apa yang paling bikin hati tenang dan seneng?",
       options: [
         {
-          label: "Karena titik tujuannya cuma muter di nama Yaya",
-          reaction: "Ciee, kamu udah baca pikiranku ya:"
+          label: "Awan cerah pas lagi nggak ada kerjaan",
+          reaction: "Bener juga sih, tapi versi aku yang ini:"
         },
         {
-          label: "Karena GPS-nya lagi muter balik di perempatan",
-          reaction: "Bukan macet kok, ini alasan sebenarnya:"
+          label: "Awanna be with you",
+          reaction: "Nah lho, masuk lagi kan recehannya:"
         }
       ],
-      punchline: "Soalnya setiap nyari rute paling bahagia, titik akhirnya selalu berhenti di nama Yaya. Nggak ada tombol putar balik."
+      punchline: "Awanna be with you, Yaya. Soalnya tiap ngobrol sama kamu, hari rasanya langsung adem."
     },
     {
-      category: "Teka-Teki Es Teh",
-      question: "Kenapa es teh manis aja masih kalah manis kalau dibandingin sama kamu?",
+      category: "Tebak-Tebakan Waktu",
+      question: "Kamu tahu nggak bedanya kamu sama jam 12:00 siang?",
       options: [
         {
-          label: "Karena tukang es tehnya lagi irit gula",
-          reaction: "Bisa aja ngelesnya, padahal jawabannya:"
+          label: "Kalau jam 12:00 waktunya makan siang",
+          reaction: "Iya sih laper, tapi bukan itu jawabannya:"
         },
         {
-          label: "Karena manisnya kamu bikin kangen, bukan bikin seret",
-          reaction: "Valid banget, nggak bisa dibantah:"
+          label: "Kalau jam 12:00 kesiangan, kalau kamu kesayangan",
+          reaction: "Seratus buat Yaya, udah jago nebak nih:"
         }
       ],
-      punchline: "Es teh kebanyakan gula bisa bikin batuk, kalau Yaya kebanyakan senyum malah bikin aku sehat dan susah lupa."
+      punchline: "Kalau jam 12:00 itu kesiangan, kalau Yaya itu kesayangan. Udah paling bener itu."
     },
     {
-      category: "Teka-Teki Penentu",
-      question: "Kopi apa yang paling susah ditolak di dunia ini?",
+      category: "Tebak-Tebakan Terakhir",
+      question: "Mobil apa yang paling bikin kepikiran dan agak pusing?",
       options: [
         {
-          label: "Kopi susu gula aren ukuran jumbo",
-          reaction: "Enak sih, tapi ada yang jauh lebih spesial:"
+          label: "Mobil yang kejebak macet pas tanggal tua",
+          reaction: "Itu mah bikin pusing beneran, kalau yang ini beda:"
         },
         {
-          label: "Kopilihan hati aku yang cuma satu-satunya",
-          reaction: "Iya, receh banget memang, tapi ini serius:"
+          label: "Mobilang sayang, tapi masih nunggu status",
+          reaction: "Nah pas banget nih nyambungnya:"
         }
       ],
-      punchline: "Kopilihan hati aku ya cuma kamu, Yaya. Nah, habis teka-teki receh ini, tinggal satu pertanyaan paling beneran."
+      punchline: "Mobilang sayang, tapi kamu belum jadi pacarku. Nah sekarang, aku mau nanya langsung aja ya..."
     }
   ];
 
