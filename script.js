@@ -116,73 +116,35 @@
 
   const musicToggleBtn = document.getElementById("music-toggle-btn");
   const musicToggleLabel = document.getElementById("music-toggle-label");
-  const musicStatus = document.getElementById("music-status");
-  const ytPlayerSlot = document.getElementById("yt-player-slot");
+  const bgMusic = document.getElementById("bg-music");
   const confettiCanvas = document.getElementById("confetti-canvas");
-
-  const YT_VIDEO_ID = "QqJ-Vp8mvbk";
 
   let currentRiddleIndex = 0;
   const selectedAnswers = new Array(RIDDLES.length).fill(null);
   let dodgeCount = 0;
-  let musicLoaded = false;
-  let musicPlaying = false;
-  let ytIframe = null;
   let confettiAnimId = null;
 
   function prefersReducedMotion() {
     return window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   }
 
-  function updateMusicUI(playing, statusText) {
-    musicPlaying = playing;
+  function updateMusicUI(playing) {
     musicToggleBtn.setAttribute("aria-pressed", String(playing));
     musicToggleLabel.textContent = playing ? "Jeda: Monokrom" : "Putar: Monokrom";
-    if (statusText) {
-      musicStatus.textContent = statusText;
-    }
   }
 
-  function sendYouTubeCommand(func) {
-    if (!ytIframe || !ytIframe.contentWindow) return;
-    ytIframe.contentWindow.postMessage(
-      JSON.stringify({ event: "command", func, args: "" }),
-      "https://www.youtube.com"
-    );
-  }
-
-  function startMusic() {
-    if (!musicLoaded) {
-      const iframe = document.createElement("iframe");
-      iframe.width = "224";
-      iframe.height = "126";
-      iframe.title = "TULUS - Monokrom";
-      iframe.allow = "autoplay; encrypted-media; picture-in-picture";
-      iframe.allowFullscreen = true;
-      iframe.referrerPolicy = "strict-origin-when-cross-origin";
-      iframe.src = `https://www.youtube.com/embed/${YT_VIDEO_ID}?autoplay=1&playsinline=1&enablejsapi=1&rel=0&loop=1&playlist=${YT_VIDEO_ID}`;
-      ytPlayerSlot.innerHTML = "";
-      ytPlayerSlot.appendChild(iframe);
-      ytIframe = iframe;
-      musicLoaded = true;
-      updateMusicUI(true, "Monokrom - Tulus.");
-      return;
-    }
-
-    sendYouTubeCommand("playVideo");
-    updateMusicUI(true, "Monokrom - Tulus.");
-  }
-
-  function pauseMusic() {
-    sendYouTubeCommand("pauseVideo");
-    updateMusicUI(false, "Lagu dijeda. Tekan Putar lagi kalau mau lanjut.");
-  }
-
-  function toggleMusic() {
-    if (!musicLoaded || !musicPlaying) {
-      startMusic();
+  async function toggleMusic() {
+    if (!bgMusic) return;
+    if (bgMusic.paused) {
+      try {
+        await bgMusic.play();
+        updateMusicUI(true);
+      } catch (_) {
+        updateMusicUI(false);
+      }
     } else {
-      pauseMusic();
+      bgMusic.pause();
+      updateMusicUI(false);
     }
   }
 
@@ -448,11 +410,12 @@
 
   // Event listeners
   musicToggleBtn.addEventListener("click", toggleMusic);
+  if (bgMusic) {
+    bgMusic.addEventListener("play", () => updateMusicUI(true));
+    bgMusic.addEventListener("pause", () => updateMusicUI(false));
+  }
 
   startBtn.addEventListener("click", () => {
-    if (!musicLoaded) {
-      startMusic();
-    }
     renderRiddle();
     showStage("riddles");
   });
