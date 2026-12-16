@@ -227,6 +227,10 @@ button:disabled {
   transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease, transform 140ms ease, box-shadow 160ms ease;
 }
 
+.btn[hidden] {
+  display: none;
+}
+
 .btn-lg {
   padding: 0.9rem 1.75rem;
   font-size: 1.05rem;

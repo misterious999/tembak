@@ -12,7 +12,7 @@
         },
         {
           label: "Cecak napas tiap lihat senyum kamu",
-          reaction: "Waduh ketebak deh gombalan klasiknya:"
+          reaction: "Waduh ketebak deh🤣:"
         }
       ],
       punchline: "Cecak napas pas lihat senyum manisnya Yaya. Receh banget ya? Sabar, masih ada lagi."
@@ -80,7 +80,7 @@
   ];
 
   const DODGE_MESSAGES = [
-    "Eits, tombol 'Engga!' nya grogi tuh, kepencet malah kabur!",
+    "Eits, tombol 'Engga!' nya grogi tuh, dipencet malah kabur!",
     "Waduh lari lagi. Kayaknya tombolnya juga tim Yaya jadian deh.",
     "Masih dikejar juga? Tombol 'Iya mau banget!' udah nungguin dari tadi lho.",
     "Udah capek lari-larian kan? Klik 'Iya mau banget!' aja ya, Yaya.",
@@ -156,7 +156,7 @@
       const iframe = document.createElement("iframe");
       iframe.width = "224";
       iframe.height = "126";
-      iframe.title = "TULUS - Monokrom (Official Music Video)";
+      iframe.title = "TULUS - Monokrom";
       iframe.allow = "autoplay; encrypted-media; picture-in-picture";
       iframe.allowFullscreen = true;
       iframe.referrerPolicy = "strict-origin-when-cross-origin";
@@ -165,12 +165,12 @@
       ytPlayerSlot.appendChild(iframe);
       ytIframe = iframe;
       musicLoaded = true;
-      updateMusicUI(true, "Sedang memutar: Monokrom - Tulus.");
+      updateMusicUI(true, "Monokrom - Tulus.");
       return;
     }
 
     sendYouTubeCommand("playVideo");
-    updateMusicUI(true, "Sedang memutar: Monokrom - Tulus.");
+    updateMusicUI(true, "Monokrom - Tulus.");
   }
 
   function pauseMusic() {
@@ -249,7 +249,8 @@
       nextRiddleBtn.disabled = true;
     }
 
-    prevRiddleBtn.textContent = currentRiddleIndex === 0 ? "Kembali ke Pembuka" : "Sebelumnya";
+    prevRiddleBtn.hidden = currentRiddleIndex === 0;
+    prevRiddleBtn.textContent = "Sebelumnya";
     nextRiddleBtn.textContent =
       currentRiddleIndex === total - 1 ? "Lihat Pertanyaan Utama" : "Lanjut Teka-Teki Berikutnya";
   }
@@ -439,7 +440,7 @@
         document.execCommand("copy");
         document.body.removeChild(helper);
       }
-      copyFeedback.textContent = "Kata-kata dan doa berhasil disalin ke clipboard!";
+      copyFeedback.textContent = "Kata-katanya berhasil disalin!";
     } catch (_) {
       copyFeedback.textContent = "Clipboard diblokir browser, silakan salin teks langsung dari layar ya.";
     }
@@ -458,7 +459,6 @@
 
   prevRiddleBtn.addEventListener("click", () => {
     if (currentRiddleIndex === 0) {
-      showStage("intro");
       return;
     }
     currentRiddleIndex -= 1;
