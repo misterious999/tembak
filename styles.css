@@ -221,6 +221,7 @@ button:disabled {
   padding: 0.75rem 1.45rem;
   font-size: 1rem;
   font-weight: 700;
+  text-decoration: none;
   border-radius: var(--radius-pill);
   border: 2px solid transparent;
   transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease, transform 140ms ease, box-shadow 160ms ease;

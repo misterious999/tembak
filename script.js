@@ -112,7 +112,6 @@
   const noBtn = document.getElementById("no-btn");
 
   const copyNoteBtn = document.getElementById("copy-note-btn");
-  const replayBtn = document.getElementById("replay-btn");
   const copyFeedback = document.getElementById("copy-feedback");
 
   const soundToggle = document.getElementById("sound-toggle");
@@ -436,16 +435,6 @@
     }
   }
 
-  function resetAll() {
-    currentRiddleIndex = 0;
-    selectedAnswers.fill(null);
-    dodgeCount = 0;
-    dodgeStatus.textContent = "Pilih jawaban yang paling pas sama isi hati kamu ya.";
-    copyFeedback.textContent = "";
-    resetNoButtonPosition();
-    showStage("intro");
-  }
-
   // Event listeners
   soundToggle.addEventListener("click", toggleSound);
 
@@ -489,6 +478,5 @@
   });
 
   copyNoteBtn.addEventListener("click", copyMessageAndPrayer);
-  replayBtn.addEventListener("click", resetAll);
   window.addEventListener("resize", clampNoButtonOnResize);
 })();
