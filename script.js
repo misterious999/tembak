@@ -8,7 +8,7 @@
       options: [
         {
           label: "Cecak yang jatuh dari plafon pas lagi makan",
-          reaction: "Aduh bukan yang serem begitu maksudnya, Yaya:"
+          reaction: "Aduh bukan yang serem begitu maksudnya Yayaa😭"
         },
         {
           label: "Cecak napas tiap lihat senyum kamu",
@@ -27,10 +27,10 @@
         },
         {
           label: "Kucingta padamu",
-          reaction: "Ciee udah mulai senyum-senyum sendiri nih:"
+          reaction: "Ciee udah mulai senyum-senyum sendiri nih"
         }
       ],
-      punchline: "Kucingta padamu, Yaya. Boleh kok kalau mau bilang garing, asal bacanya sambil senyum."
+      punchline: "Kucingta padamu Yaya. Boleh kok kalau mau bilang garing, asal bacanya sambil senyum."
     },
     {
       category: "Tebak-Tebakan Langit",
@@ -42,7 +42,7 @@
         },
         {
           label: "Awanna be with you",
-          reaction: "Nah lho, masuk lagi kan recehannya:"
+          reaction: "Nah lho, masuk lagi kan recehannya"
         }
       ],
       punchline: "Awanna be with you, Yaya. Soalnya tiap ngobrol sama kamu, hari rasanya langsung adem."
