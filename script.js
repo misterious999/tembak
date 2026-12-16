@@ -114,7 +114,16 @@
   const noBtn = document.getElementById("no-btn");
 
   const copyNoteBtn = document.getElementById("copy-note-btn");
+  const waBtn = document.getElementById("wa-btn");
   const copyFeedback = document.getElementById("copy-feedback");
+
+  const officialMomentText = document.getElementById("official-moment-text");
+  const yayaNameInput = document.getElementById("yaya-name-input");
+  const partnerNameInput = document.getElementById("partner-name-input");
+  const certNamesPreview = document.getElementById("cert-names-preview");
+  const certDatePreview = document.getElementById("cert-date-preview");
+  const downloadCardBtn = document.getElementById("download-card-btn");
+  const certFeedback = document.getElementById("cert-feedback");
 
   const musicToggleBtn = document.getElementById("music-toggle-btn");
   const musicToggleLabel = document.getElementById("music-toggle-label");
@@ -126,6 +135,7 @@
   const selectedAnswers = new Array(RIDDLES.length).fill(null);
   let dodgeCount = 0;
   let musicUnlocked = false;
+  let officialMomentLabel = "";
   let confettiAnimId = null;
 
   function prefersReducedMotion() {
@@ -466,6 +476,247 @@
     confettiAnimId = requestAnimationFrame(tick);
   }
 
+  function formatOfficialDateTime(date) {
+    const datePart = new Intl.DateTimeFormat("id-ID", {
+      weekday: "long",
+      day: "numeric",
+      month: "long",
+      year: "numeric"
+    }).format(date);
+    const timePart = new Intl.DateTimeFormat("id-ID", {
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: false
+    }).format(date);
+    return `${datePart}, pukul ${timePart}`;
+  }
+
+  function getCertificateNames() {
+    const customYaya = yayaNameInput ? yayaNameInput.value.trim() : "";
+    const customPartner = partnerNameInput ? partnerNameInput.value.trim() : "";
+    return {
+      yaya: customYaya || "Namamu",
+      rawYaya: customYaya,
+      partner: customPartner || "Daus"
+    };
+  }
+
+  function syncWhatsAppLink() {
+    if (!waBtn) return;
+    const { rawYaya, partner } = getCertificateNames();
+    const lines = [
+      "Hai Stang, aku udah baca semuanya sampai selesai. Iya, aku mau banget jadi pacar kamu!"
+    ];
+    if (officialMomentLabel) {
+      lines.push(`Resmi jadian: ${officialMomentLabel}`);
+    }
+    if (rawYaya) {
+      lines.push(`Nama di kartu kenangan: ${rawYaya} & ${partner}`);
+    }
+    waBtn.href = `https://wa.me/62895416479539?text=${encodeURIComponent(lines.join("\n"))}`;
+  }
+
+  function updateCertificatePreview() {
+    const { yaya, partner } = getCertificateNames();
+    if (certNamesPreview) {
+      certNamesPreview.textContent = `${yaya} & ${partner}`;
+    }
+    if (certFeedback) {
+      certFeedback.textContent = "";
+    }
+    syncWhatsAppLink();
+  }
+
+  function recordOfficialMoment() {
+    officialMomentLabel = formatOfficialDateTime(new Date());
+    if (officialMomentText) {
+      officialMomentText.textContent = officialMomentLabel;
+    }
+    if (certDatePreview) {
+      certDatePreview.textContent = officialMomentLabel;
+    }
+    syncWhatsAppLink();
+  }
+
+  function drawRoundedRect(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+
+  function drawVectorHeart(ctx, x, y, size, color) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    const s = size * 0.55;
+    ctx.moveTo(0, s);
+    ctx.bezierCurveTo(-s * 1.45, -s * 0.2, -s * 0.72, -s * 1.45, 0, -s * 0.52);
+    ctx.bezierCurveTo(s * 0.72, -s * 1.45, s * 1.45, -s * 0.2, 0, s);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  async function downloadCertificatePng() {
+    const { rawYaya, partner } = getCertificateNames();
+    if (!rawYaya) {
+      if (certFeedback) {
+        certFeedback.textContent = "Isi dulu nama kamu di kolom Nama kamu ya, biar tercetak di kartunya!";
+      }
+      if (yayaNameInput) {
+        yayaNameInput.focus();
+      }
+      return;
+    }
+
+    if (document.fonts && document.fonts.ready) {
+      try {
+        await document.fonts.ready;
+      } catch (_) {
+        // Proceed with fallback fonts if font loading fails
+      }
+    }
+
+    const canvas = document.createElement("canvas");
+    canvas.width = 1080;
+    canvas.height = 1350;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    // Bright romantic pink backdrop
+    const bgGrad = ctx.createLinearGradient(0, 0, 1080, 1350);
+    bgGrad.addColorStop(0, "#FFC8DD");
+    bgGrad.addColorStop(0.5, "#FFE8F1");
+    bgGrad.addColorStop(1, "#FFD6E7");
+    ctx.fillStyle = bgGrad;
+    ctx.fillRect(0, 0, 1080, 1350);
+
+    // Subtle decorative corner hearts
+    drawVectorHeart(ctx, 130, 140, 26, "rgba(216, 27, 96, 0.14)");
+    drawVectorHeart(ctx, 950, 160, 22, "rgba(216, 27, 96, 0.14)");
+    drawVectorHeart(ctx, 150, 1190, 24, "rgba(216, 27, 96, 0.14)");
+    drawVectorHeart(ctx, 930, 1170, 28, "rgba(216, 27, 96, 0.14)");
+
+    // Main certificate card
+    drawRoundedRect(ctx, 84, 96, 912, 1158, 42);
+    ctx.fillStyle = "#FFFBFD";
+    ctx.fill();
+    ctx.lineWidth = 5;
+    ctx.strokeStyle = "#D81B60";
+    ctx.stroke();
+
+    // Inner double frame
+    drawRoundedRect(ctx, 114, 126, 852, 1098, 30);
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = "#F7A6C4";
+    ctx.stroke();
+
+    // Top pill label
+    drawRoundedRect(ctx, 320, 194, 440, 56, 28);
+    ctx.fillStyle = "#FFD9E6";
+    ctx.fill();
+    ctx.fillStyle = "#9B0A40";
+    ctx.font = '700 24px "Plus Jakarta Sans", sans-serif';
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText("SERTIFIKAT MOMEN BAHAGIA", 540, 222);
+
+    // Heart medallion
+    ctx.beginPath();
+    ctx.arc(540, 350, 62, 0, Math.PI * 2);
+    ctx.fillStyle = "#FFD9E6";
+    ctx.fill();
+    ctx.lineWidth = 4;
+    ctx.strokeStyle = "#D81B60";
+    ctx.stroke();
+    drawVectorHeart(ctx, 540, 354, 44, "#D81B60");
+
+    // Headline
+    ctx.fillStyle = "#6E324B";
+    ctx.font = '600 30px "Plus Jakarta Sans", sans-serif';
+    ctx.fillText("Diberikan dengan penuh rasa sayang untuk", 540, 474);
+
+    // Dynamic fit for couple names
+    const coupleLine = `${rawYaya} & ${partner}`;
+    let nameSize = 72;
+    ctx.font = `700 ${nameSize}px "Fraunces", Georgia, serif`;
+    while (ctx.measureText(coupleLine).width > 760 && nameSize > 38) {
+      nameSize -= 2;
+      ctx.font = `700 ${nameSize}px "Fraunces", Georgia, serif`;
+    }
+    ctx.fillStyle = "#3A0D21";
+    ctx.fillText(coupleLine, 540, 564);
+
+    // Divider line with heart
+    ctx.strokeStyle = "#F7A6C4";
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    ctx.moveTo(270, 650);
+    ctx.lineTo(488, 650);
+    ctx.moveTo(592, 650);
+    ctx.lineTo(810, 650);
+    ctx.stroke();
+    drawVectorHeart(ctx, 540, 652, 20, "#FF4D8D");
+
+    // Date statement
+    ctx.fillStyle = "#6E324B";
+    ctx.font = '500 28px "Plus Jakarta Sans", sans-serif';
+    ctx.fillText("Resmi memulai cerita bersama pada", 540, 738);
+
+    const stampText = officialMomentLabel || formatOfficialDateTime(new Date());
+    drawRoundedRect(ctx, 180, 782, 720, 78, 20);
+    ctx.fillStyle = "#FFD9E6";
+    ctx.fill();
+    ctx.fillStyle = "#9B0A40";
+    ctx.font = '700 28px "Plus Jakarta Sans", sans-serif';
+    ctx.fillText(stampText, 540, 821);
+
+    // Sweet closing quote
+    ctx.fillStyle = "#3A0D21";
+    ctx.font = '500 28px "Plus Jakarta Sans", sans-serif';
+    ctx.fillText("Semoga selalu saling menjaga, saling sabar,", 540, 945);
+    ctx.fillText("dan selalu punya alasan baru buat tersenyum bareng.", 540, 990);
+
+    // Bottom signature badge
+    ctx.fillStyle = "#9B0A40";
+    ctx.font = '700 24px "Fraunces", Georgia, serif';
+    ctx.fillText("Satu Hari Spesial yang Layak Disimpan", 540, 1135);
+
+    const safeSlug = rawYaya.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "yaya";
+    const fileName = `kartu-jadian-${safeSlug}.png`;
+
+    function triggerDownload(url, revokeAfter) {
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = fileName;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      if (revokeAfter) {
+        setTimeout(() => URL.revokeObjectURL(url), 1500);
+      }
+      if (certFeedback) {
+        certFeedback.textContent = "Kartu kenangan berhasil disimpan!";
+      }
+    }
+
+    if (canvas.toBlob) {
+      canvas.toBlob((blob) => {
+        if (blob) {
+          triggerDownload(URL.createObjectURL(blob), true);
+        } else {
+          triggerDownload(canvas.toDataURL("image/png"), false);
+        }
+      }, "image/png");
+    } else {
+      triggerDownload(canvas.toDataURL("image/png"), false);
+    }
+  }
+
   async function copyMessageAndPrayer() {
     const textToCopy = [
       "Untuk Yaya:",
@@ -539,9 +790,20 @@
   });
 
   yesBtn.addEventListener("click", () => {
+    recordOfficialMoment();
     showStage("celebration");
     launchConfetti();
   });
+
+  if (yayaNameInput) {
+    yayaNameInput.addEventListener("input", updateCertificatePreview);
+  }
+  if (partnerNameInput) {
+    partnerNameInput.addEventListener("input", updateCertificatePreview);
+  }
+  if (downloadCardBtn) {
+    downloadCardBtn.addEventListener("click", downloadCertificatePng);
+  }
 
   copyNoteBtn.addEventListener("click", copyMessageAndPrayer);
   window.addEventListener("resize", clampNoButtonOnResize);
