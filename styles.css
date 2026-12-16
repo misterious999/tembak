@@ -535,8 +535,108 @@ button:disabled {
   color: var(--text-muted);
 }
 
+.music-dock {
+  width: 100%;
+  max-width: 720px;
+  margin: 1rem auto 0;
+  background-color: var(--surface);
+  border: 1.5px solid var(--pink-border);
+  border-radius: var(--radius-block);
+  padding: 0.9rem 1.1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.music-meta {
+  min-width: 0;
+  flex: 1;
+}
+
+.music-eyebrow {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-rose);
+  margin-bottom: 0.15rem;
+}
+
+.music-title {
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--text-ink);
+  margin-bottom: 0.2rem;
+}
+
+.music-status {
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  margin-bottom: 0.45rem;
+}
+
+.music-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.music-ext-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--text-rose);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.music-ext-link:hover {
+  color: var(--pink-vivid-hover);
+}
+
+.yt-player-slot {
+  width: 224px;
+  aspect-ratio: 16 / 9;
+  flex-shrink: 0;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1.5px solid var(--pink-border);
+  background-color: var(--surface-soft);
+}
+
+.yt-player-slot iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+.yt-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem;
+  text-align: center;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text-rose);
+  background-color: var(--surface-tint);
+}
+
 /* Mobile specific adjustments */
 @media (max-width: 520px) {
+  .music-dock {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .yt-player-slot {
+    width: 100%;
+  }
   .page-shell {
     padding: 0.85rem 0.75rem 1.25rem;
   }

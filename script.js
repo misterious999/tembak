@@ -114,50 +114,75 @@
   const copyNoteBtn = document.getElementById("copy-note-btn");
   const copyFeedback = document.getElementById("copy-feedback");
 
-  const soundToggle = document.getElementById("sound-toggle");
-  const soundLabel = document.getElementById("sound-label");
-  const muteLine1 = document.getElementById("sound-mute-line");
-  const muteLine2 = document.getElementById("sound-mute-line-2");
+  const musicToggleBtn = document.getElementById("music-toggle-btn");
+  const musicToggleLabel = document.getElementById("music-toggle-label");
+  const musicStatus = document.getElementById("music-status");
+  const ytPlayerSlot = document.getElementById("yt-player-slot");
   const confettiCanvas = document.getElementById("confetti-canvas");
+
+  const YT_VIDEO_ID = "QqJ-Vp8mvbk";
 
   let currentRiddleIndex = 0;
   const selectedAnswers = new Array(RIDDLES.length).fill(null);
   let dodgeCount = 0;
-  let soundEnabled = false;
-  let audioCtx = null;
+  let musicLoaded = false;
+  let musicPlaying = false;
+  let ytIframe = null;
   let confettiAnimId = null;
 
   function prefersReducedMotion() {
     return window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   }
 
-  function playTone(freqs, duration = 0.14) {
-    if (!soundEnabled) return;
-    try {
-      if (!audioCtx) {
-        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-        if (!AudioContextClass) return;
-        audioCtx = new AudioContextClass();
-      }
-      if (audioCtx.state === "suspended") {
-        audioCtx.resume();
-      }
-      const now = audioCtx.currentTime;
-      freqs.forEach((freq, idx) => {
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = "sine";
-        osc.frequency.setValueAtTime(freq, now + idx * 0.08);
-        gain.gain.setValueAtTime(0.001, now + idx * 0.08);
-        gain.gain.exponentialRampToValueAtTime(0.08, now + idx * 0.08 + 0.02);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.08 + duration);
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start(now + idx * 0.08);
-        osc.stop(now + idx * 0.08 + duration + 0.02);
-      });
-    } catch (_) {
-      // Ignore audio failures gracefully on restricted browsers
+  function updateMusicUI(playing, statusText) {
+    musicPlaying = playing;
+    musicToggleBtn.setAttribute("aria-pressed", String(playing));
+    musicToggleLabel.textContent = playing ? "Jeda: Monokrom" : "Putar: Monokrom";
+    if (statusText) {
+      musicStatus.textContent = statusText;
+    }
+  }
+
+  function sendYouTubeCommand(func) {
+    if (!ytIframe || !ytIframe.contentWindow) return;
+    ytIframe.contentWindow.postMessage(
+      JSON.stringify({ event: "command", func, args: "" }),
+      "https://www.youtube.com"
+    );
+  }
+
+  function startMusic() {
+    if (!musicLoaded) {
+      const iframe = document.createElement("iframe");
+      iframe.width = "224";
+      iframe.height = "126";
+      iframe.title = "TULUS - Monokrom (Official Music Video)";
+      iframe.allow = "autoplay; encrypted-media; picture-in-picture";
+      iframe.allowFullscreen = true;
+      iframe.referrerPolicy = "strict-origin-when-cross-origin";
+      iframe.src = `https://www.youtube.com/embed/${YT_VIDEO_ID}?autoplay=1&playsinline=1&enablejsapi=1&rel=0&loop=1&playlist=${YT_VIDEO_ID}`;
+      ytPlayerSlot.innerHTML = "";
+      ytPlayerSlot.appendChild(iframe);
+      ytIframe = iframe;
+      musicLoaded = true;
+      updateMusicUI(true, "Sedang memutar: Monokrom - Tulus.");
+      return;
+    }
+
+    sendYouTubeCommand("playVideo");
+    updateMusicUI(true, "Sedang memutar: Monokrom - Tulus.");
+  }
+
+  function pauseMusic() {
+    sendYouTubeCommand("pauseVideo");
+    updateMusicUI(false, "Lagu dijeda. Tekan Putar lagi kalau mau lanjut.");
+  }
+
+  function toggleMusic() {
+    if (!musicLoaded || !musicPlaying) {
+      startMusic();
+    } else {
+      pauseMusic();
     }
   }
 
@@ -231,7 +256,6 @@
 
   function selectOption(optIdx) {
     selectedAnswers[currentRiddleIndex] = optIdx;
-    playTone([523.25, 659.25], 0.16);
     renderRiddle();
   }
 
@@ -298,8 +322,6 @@
     const msgIndex = Math.min(dodgeCount, DODGE_MESSAGES.length - 1);
     dodgeStatus.textContent = DODGE_MESSAGES[msgIndex];
     dodgeCount += 1;
-
-    playTone([392, 329.63], 0.12);
   }
 
   function clampNoButtonOnResize() {
@@ -391,17 +413,6 @@
     confettiAnimId = requestAnimationFrame(tick);
   }
 
-  function toggleSound() {
-    soundEnabled = !soundEnabled;
-    soundToggle.setAttribute("aria-pressed", String(soundEnabled));
-    soundLabel.textContent = soundEnabled ? "Suara: Nyala" : "Suara: Mati";
-    muteLine1.style.display = soundEnabled ? "none" : "block";
-    muteLine2.style.display = soundEnabled ? "none" : "block";
-    if (soundEnabled) {
-      playTone([523.25, 659.25, 783.99], 0.16);
-    }
-  }
-
   async function copyMessageAndPrayer() {
     const textToCopy = [
       "Untuk Yaya:",
@@ -429,17 +440,18 @@
         document.body.removeChild(helper);
       }
       copyFeedback.textContent = "Kata-kata dan doa berhasil disalin ke clipboard!";
-      playTone([659.25, 783.99], 0.15);
     } catch (_) {
       copyFeedback.textContent = "Clipboard diblokir browser, silakan salin teks langsung dari layar ya.";
     }
   }
 
   // Event listeners
-  soundToggle.addEventListener("click", toggleSound);
+  musicToggleBtn.addEventListener("click", toggleMusic);
 
   startBtn.addEventListener("click", () => {
-    playTone([523.25, 659.25], 0.14);
+    if (!musicLoaded) {
+      startMusic();
+    }
     renderRiddle();
     showStage("riddles");
   });
@@ -459,7 +471,6 @@
       renderRiddle();
       return;
     }
-    playTone([587.33, 739.99, 880], 0.18);
     showStage("confess");
   });
 
@@ -472,7 +483,6 @@
   });
 
   yesBtn.addEventListener("click", () => {
-    playTone([523.25, 659.25, 783.99, 1046.5], 0.25);
     showStage("celebration");
     launchConfetti();
   });
