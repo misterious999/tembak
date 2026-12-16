@@ -94,6 +94,8 @@
     celebration: document.getElementById("stage-celebration")
   };
 
+  const introMusicHint = document.getElementById("intro-music-hint");
+  const introMusicBtn = document.getElementById("intro-music-btn");
   const startBtn = document.getElementById("start-btn");
   const prevRiddleBtn = document.getElementById("prev-riddle-btn");
   const nextRiddleBtn = document.getElementById("next-riddle-btn");
@@ -117,20 +119,43 @@
   const musicToggleBtn = document.getElementById("music-toggle-btn");
   const musicToggleLabel = document.getElementById("music-toggle-label");
   const bgMusic = document.getElementById("bg-music");
+  const ambientCanvas = document.getElementById("ambient-canvas");
   const confettiCanvas = document.getElementById("confetti-canvas");
 
   let currentRiddleIndex = 0;
   const selectedAnswers = new Array(RIDDLES.length).fill(null);
   let dodgeCount = 0;
+  let musicUnlocked = false;
   let confettiAnimId = null;
 
   function prefersReducedMotion() {
     return window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   }
 
+  function unlockIntroStart() {
+    if (musicUnlocked) return;
+    musicUnlocked = true;
+    introMusicBtn.hidden = true;
+    startBtn.hidden = false;
+    introMusicHint.textContent = "Musik sudah nyala. Sekarang kamu bisa lanjut baca pelan-pelan.";
+  }
+
   function updateMusicUI(playing) {
     musicToggleBtn.setAttribute("aria-pressed", String(playing));
     musicToggleLabel.textContent = playing ? "Jeda: Monokrom" : "Putar: Monokrom";
+    if (playing) {
+      unlockIntroStart();
+    }
+  }
+
+  async function startMusicFromIntro() {
+    if (!bgMusic) return;
+    try {
+      await bgMusic.play();
+      updateMusicUI(true);
+    } catch (_) {
+      introMusicHint.textContent = "Browser menahan audio otomatis, coba ketuk tombol Putar Musik sekali lagi ya.";
+    }
   }
 
   async function toggleMusic() {
@@ -146,6 +171,71 @@
       bgMusic.pause();
       updateMusicUI(false);
     }
+  }
+
+  function initAmbientHearts() {
+    if (!ambientCanvas || prefersReducedMotion()) return;
+    const ctx = ambientCanvas.getContext("2d");
+    if (!ctx) return;
+
+    function resizeCanvas() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      ambientCanvas.width = window.innerWidth * dpr;
+      ambientCanvas.height = window.innerHeight * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    resizeCanvas();
+    window.addEventListener("resize", resizeCanvas);
+
+    const palette = [
+      "rgba(255, 77, 141, 0.22)",
+      "rgba(216, 27, 96, 0.16)",
+      "rgba(255, 133, 179, 0.28)",
+      "rgba(255, 255, 255, 0.45)"
+    ];
+
+    const floaters = Array.from({ length: 16 }, () => ({
+      x: Math.random() * window.innerWidth,
+      y: Math.random() * window.innerHeight,
+      size: 6 + Math.random() * 8,
+      vy: 0.28 + Math.random() * 0.42,
+      vx: -0.2 + Math.random() * 0.4,
+      rot: Math.random() * Math.PI * 2,
+      vRot: -0.008 + Math.random() * 0.016,
+      color: palette[Math.floor(Math.random() * palette.length)]
+    }));
+
+    function drawSoftHeart(x, y, size, rot, color) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(rot);
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      const s = size * 0.55;
+      ctx.moveTo(0, s);
+      ctx.bezierCurveTo(-s * 1.4, -s * 0.2, -s * 0.7, -s * 1.4, 0, -s * 0.5);
+      ctx.bezierCurveTo(s * 0.7, -s * 1.4, s * 1.4, -s * 0.2, 0, s);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function step() {
+      ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+      floaters.forEach((f) => {
+        f.y -= f.vy;
+        f.x += f.vx;
+        f.rot += f.vRot;
+        if (f.y < -20) {
+          f.y = window.innerHeight + 20;
+          f.x = Math.random() * window.innerWidth;
+        }
+        drawSoftHeart(f.x, f.y, f.size, f.rot, f.color);
+      });
+      requestAnimationFrame(step);
+    }
+
+    requestAnimationFrame(step);
   }
 
   function showStage(targetKey) {
@@ -409,6 +499,8 @@
   }
 
   // Event listeners
+  initAmbientHearts();
+  introMusicBtn.addEventListener("click", startMusicFromIntro);
   musicToggleBtn.addEventListener("click", toggleMusic);
   if (bgMusic) {
     bgMusic.addEventListener("play", () => updateMusicUI(true));
@@ -416,6 +508,7 @@
   }
 
   startBtn.addEventListener("click", () => {
+    if (!musicUnlocked) return;
     renderRiddle();
     showStage("riddles");
   });

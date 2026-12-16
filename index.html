@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <canvas id="ambient-canvas" class="ambient-canvas" aria-hidden="true"></canvas>
   <canvas id="confetti-canvas" class="confetti-canvas" aria-hidden="true"></canvas>
 
   <div class="page-shell">
@@ -50,8 +51,15 @@
           Isinya masih rahasia ya, jadi nggak aku kasih tahu di depan. Nggak usah buru-buru, cukup buka dan baca pelan-pelan dari awal sampai selesai.
         </p>
 
+        <p id="intro-music-hint" class="intro-music-hint" aria-live="polite">
+          Nyalakan musiknya dulu ya, Yaya, biar bacanya makin kerasa suasananya.
+        </p>
+
         <div class="action-row">
-          <button type="button" id="start-btn" class="btn btn-primary btn-lg">
+          <button type="button" id="intro-music-btn" class="btn btn-primary btn-lg">
+            Putar Musik
+          </button>
+          <button type="button" id="start-btn" class="btn btn-primary btn-lg" hidden>
             Mulai Baca Pelan-Pelan
           </button>
         </div>
@@ -106,6 +114,14 @@
           Aku nggak jago bikin puisi yang ribet, tapi aku serius pengen nemenin hari-hari kamu, dengerin cerita random kamu, dan bikin kamu sering ketawa.
         </p>
 
+        <div class="romantic-divider" aria-hidden="true">
+          <span></span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+          </svg>
+          <span></span>
+        </div>
+
         <p id="dodge-status" class="dodge-status" aria-live="polite">
           Pilih jawaban yang paling pas sama isi hati kamu ya.
         </p>
@@ -145,6 +161,14 @@
             Tetap jadi Yaya yang ceria, apa adanya, dan selalu punya cara unik buat bikin suasana sekitar jadi hangat. Aku bersyukur banget bisa kenal dan sekarang punya kamu di sisi aku.
           </p>
         </article>
+
+        <div class="romantic-divider" aria-hidden="true">
+          <span></span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+          </svg>
+          <span></span>
+        </div>
 
         <article class="prayer-block" aria-labelledby="prayer-title">
           <h3 id="prayer-title" class="block-heading">Doa Terbaik untuk Yaya</h3>
