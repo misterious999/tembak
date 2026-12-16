@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Untuk Yaya, Ada Sesuatu Buat Kamu</title>
+  <meta name="description" content="Halaman spesial penuh teka-teki gombal absurd, pertanyaan penting, dan doa baik untuk Yaya.">
+  <meta name="theme-color" content="#FF4D8D">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <canvas id="confetti-canvas" class="confetti-canvas" aria-hidden="true"></canvas>
+
+  <div class="page-shell">
+    <header class="top-bar">
+      <div class="brand-mark">
+        <svg class="brand-heart" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+        </svg>
+        <span class="brand-title">Edisi Spesial untuk Yaya</span>
+      </div>
+
+      <button type="button" id="sound-toggle" class="sound-toggle" aria-pressed="false">
+        <svg class="sound-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <line id="sound-mute-line" x1="22" y1="9" x2="16" y2="15"></line>
+          <line id="sound-mute-line-2" x1="16" y1="9" x2="22" y2="15"></line>
+        </svg>
+        <span id="sound-label">Suara: Mati</span>
+      </button>
+    </header>
+
+    <main class="main-stage" id="main-content">
+      <!-- Tahap 0: Pembuka -->
+      <section id="stage-intro" class="story-card stage-panel is-active" aria-labelledby="intro-heading">
+        <div class="card-ribbon" aria-hidden="true">
+          <svg width="44" height="44" viewBox="0 0 48 48" fill="none">
+            <rect x="4" y="10" width="40" height="28" rx="6" fill="#FFD9E6" stroke="#D81B60" stroke-width="2.5"/>
+            <path d="M5 13L24 27L43 13" stroke="#D81B60" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M24 22.5C24 22.5 20.5 19.5 18.8 21.2C17.1 22.9 20.1 26.2 24 29C27.9 26.2 30.9 22.9 29.2 21.2C27.5 19.5 24 22.5 24 22.5Z" fill="#D81B60"/>
+          </svg>
+        </div>
+
+        <p class="eyebrow-note">Surat Kecil Buat Kamu</p>
+        <h1 id="intro-heading" class="hero-title">Hai Yaya, ada misi kecil buat bikin hari kamu makin cerah.</h1>
+        <p class="lead-copy">
+          Sebelum sampai ke pertanyaan utamanya, ada 5 teka-teki gombal yang agak absurd tapi lumayan tulus. Baca pelan-pelan ya, soalnya tiap teka-teki ada alasannya.
+        </p>
+
+        <div class="intro-highlights">
+          <div class="highlight-item">
+            <span class="highlight-num">05</span>
+            <span class="highlight-desc">Teka-teki receh spesial buat Yaya</span>
+          </div>
+          <div class="highlight-item">
+            <span class="highlight-num">01</span>
+            <span class="highlight-desc">Pertanyaan paling jujur di akhir</span>
+          </div>
+          <div class="highlight-item">
+            <span class="highlight-num">100%</span>
+            <span class="highlight-desc">Doa baik buat kebahagiaan kamu</span>
+          </div>
+        </div>
+
+        <div class="action-row">
+          <button type="button" id="start-btn" class="btn btn-primary btn-lg">
+            Buka Teka-Teki Pertama
+          </button>
+        </div>
+      </section>
+
+      <!-- Tahap 1: Teka-Teki Gombal Absurd -->
+      <section id="stage-riddles" class="story-card stage-panel" aria-labelledby="riddle-question" hidden>
+        <div class="riddle-header">
+          <span id="riddle-counter" class="step-label">Teka-Teki 1 dari 5</span>
+          <div class="progress-track" role="progressbar" aria-valuemin="1" aria-valuemax="5" aria-valuenow="1" aria-label="Progres teka-teki">
+            <div id="progress-fill" class="progress-fill"></div>
+          </div>
+        </div>
+
+        <div class="riddle-body">
+          <p id="riddle-tag" class="riddle-category">Edisi Sinyal Hati</p>
+          <h2 id="riddle-question" class="riddle-title">Pertanyaan teka-teki akan tampil di sini.</h2>
+
+          <div id="riddle-options" class="options-grid" role="group" aria-label="Pilihan jawaban teka-teki"></div>
+
+          <div id="riddle-reveal" class="punchline-box" aria-live="polite" hidden>
+            <p id="riddle-reaction" class="reaction-label"></p>
+            <p id="riddle-punchline" class="punchline-text"></p>
+          </div>
+        </div>
+
+        <div class="nav-row">
+          <button type="button" id="prev-riddle-btn" class="btn btn-secondary">
+            Sebelumnya
+          </button>
+          <button type="button" id="next-riddle-btn" class="btn btn-primary" disabled>
+            Lanjut Teka-Teki Berikutnya
+          </button>
+        </div>
+      </section>
+
+      <!-- Tahap 2: Pertanyaan Nembak -->
+      <section id="stage-confess" class="story-card stage-panel confess-card" aria-labelledby="confess-heading" hidden>
+        <div class="confess-emblem" aria-hidden="true">
+          <svg width="56" height="56" viewBox="0 0 64 64" fill="none">
+            <circle cx="32" cy="32" r="30" fill="#FFD9E6"/>
+            <path d="M32 47C32 47 15 36.2 15 24.8C15 19.8 18.9 16 23.7 16C26.9 16 29.8 17.7 32 20.4C34.2 17.7 37.1 16 40.3 16C45.1 16 49 19.8 49 24.8C49 36.2 32 47 32 47Z" fill="#D81B60"/>
+            <path d="M24 23C22.4 23.6 21.3 25 21 26.8" stroke="#FFF5F8" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+
+        <p class="eyebrow-note">Sekarang Bagian Paling Beneran</p>
+        <h2 id="confess-heading" class="confess-title">
+          Yaya, mau ga kamu jadi pacar aku?
+        </h2>
+        <p class="confess-sub">
+          Aku nggak jago bikin puisi yang ribet, tapi aku serius pengen nemenin hari-hari kamu, dengerin cerita random kamu, dan bikin kamu sering ketawa.
+        </p>
+
+        <p id="dodge-status" class="dodge-status" aria-live="polite">
+          Pilih jawaban yang paling pas sama isi hati kamu ya.
+        </p>
+
+        <div id="confess-actions" class="confess-actions">
+          <button type="button" id="yes-btn" class="btn btn-primary btn-yes">
+            Iya mau banget!
+          </button>
+          <button type="button" id="no-btn" class="btn btn-no">
+            Engga!
+          </button>
+        </div>
+      </section>
+
+      <!-- Tahap 3: Kata-Kata Romantis & Doa untuk Yaya -->
+      <section id="stage-celebration" class="story-card stage-panel celebration-card" aria-labelledby="celebration-heading" hidden>
+        <div class="celebrate-badge">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+          </svg>
+          <span>Resmi Jadi Pasangan Bahagia</span>
+        </div>
+
+        <h2 id="celebration-heading" class="celebration-title">
+          Yay! Makasih banyak ya, Yaya!
+        </h2>
+        <p class="celebration-intro">
+          Hari ini resmi jadi salah satu hari paling cerah. Makasih sudah mau nerima aku dan ngasih kesempatan buat jalan bareng ke depan.
+        </p>
+
+        <article class="letter-block" aria-labelledby="words-title">
+          <h3 id="words-title" class="block-heading">Kata-Kata Kecil untuk Yaya</h3>
+          <p>
+            Yaya, aku nggak janji hidup bakal selalu mulus tanpa capek, tapi aku janji buat selalu ada di pihak kamu. Kalau hari kamu lagi berat, aku siap jadi tempat paling aman buat kamu cerita tanpa takut dihakimi.
+          </p>
+          <p>
+            Tetap jadi Yaya yang ceria, apa adanya, dan selalu punya cara unik buat bikin suasana sekitar jadi hangat. Aku bersyukur banget bisa kenal dan sekarang punya kamu di sisi aku.
+          </p>
+        </article>
+
+        <article class="prayer-block" aria-labelledby="prayer-title">
+          <h3 id="prayer-title" class="block-heading">Doa Terbaik untuk Yaya</h3>
+          <ul class="prayer-list">
+            <li>
+              Semoga Yaya selalu diberi kesehatan jasmani dan hati yang tenang, jauh dari hal-hal yang bikin cemas atau sedih berkepanjangan.
+            </li>
+            <li>
+              Semoga setiap langkah, usaha, dan mimpi baik yang lagi Yaya kejar selalu dimudahkan jalannya dan dikelilingi orang-orang yang tulus.
+            </li>
+            <li>
+              Semoga rezeki Yaya dan keluarga selalu dilapangkan, dipenuhi keberkahan, dan selalu ada alasan baru buat tersenyum setiap pagi.
+            </li>
+            <li>
+              Semoga kita berdua bisa saling menjaga, saling sabar saat beda pendapat, dan tumbuh bareng jadi pribadi yang makin baik setiap harinya. Aamiin.
+            </li>
+          </ul>
+        </article>
+
+        <div class="celebration-actions">
+          <button type="button" id="copy-note-btn" class="btn btn-primary">
+            Salin Kata-Kata &amp; Doa Ini
+          </button>
+          <button type="button" id="replay-btn" class="btn btn-secondary">
+            Ulangi dari Awal
+          </button>
+        </div>
+        <p id="copy-feedback" class="copy-feedback" aria-live="polite"></p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>Dibuat dengan niat tulus dan warna pink paling cerah, khusus untuk Yaya.</p>
+    </footer>
+  </div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
