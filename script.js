@@ -152,7 +152,7 @@
 
   function updateMusicUI(playing) {
     musicToggleBtn.setAttribute("aria-pressed", String(playing));
-    musicToggleLabel.textContent = playing ? "Jeda: Monokrom" : "Putar: Monokrom";
+    musicToggleLabel.textContent = playing ? "Jeda: 1000×" : "Putar: 1000×";
     if (playing) {
       unlockIntroStart();
     }
